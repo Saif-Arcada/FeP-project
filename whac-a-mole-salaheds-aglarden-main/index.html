@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Whac-A-Mole</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav id="nav">
@@ -12,60 +12,45 @@
     </nav>
 
     <section id="profile">
-        <section id="profile" class="hidden">
-    <h2>User Profile</h2>
-    <p>Enter your name to play:</p>
-    
-    
-    <form id="profile-form">
-        <input type="text" id="player-name-input" placeholder="Your Name" required>
-        <button type="submit">Save Name</button>
-    </form>
-    <p id="saved-name-display"></p>
-</section>
-    <!-- The Form -->
-    <form id="profile-form">
-        <input type="text" id="player-name-input" placeholder="Your Name" required>
-        <button type="submit">Save Name</button>
-    </form>
-    <p id="saved-name-display"></p>
-</section>
-</section>
-
+        <h2>User Profile</h2>
+        <p>Enter your name to play:</p>
+        
+        <form id="profile-form">
+            <input type="text" id="player-name-input" placeholder="Your Name" required>
+            <button type="submit">Save Name</button>
+        </form>
+        <p id="saved-name-display"></p>
     </section>
 
+    <!-- GAME SECTION -->
     <section id="game">
-        <!-- the actual game goes here -->
-         <section id="game" class="hidden">
-    <h2>Whac-A-Mole</h2>
-    
-    <!-- score and Timer -->
-    <div>
-        <p>Score: <span id="score">0</span></p>
-        <p>Time: <span id="time">15</span>s</p>
-    </div>
+        <h2>Whac-A-Mole</h2>
+        
+        <div>
+    <p>Score: <span id="score">0</span></p>
+    <p>Misses: <span id="misses">0</span></p> <!-- ADD THIS LINE -->
+    <p>Time: <span id="time">15</span>s</p>
+</div>
 
-    <button id="start-btn">Start Game</button>
+        <button id="start-btn">Start Game</button>
 
-    <div id="game-board">
-        <img class="hole" src="src/media/mole-down.png" alt="hole">
-        <img class="hole" src="src/media/mole-down.png" alt="hole">
-        <img class="hole" src="src/media/mole-down.png" alt="hole">
-        <img class="hole" src="src/media/mole-down.png" alt="hole">
-        <img class="hole" src="src/media/mole-down.png" alt="hole">
-        <img class="hole" src="src/media/mole-down.png" alt="hole">
-    </div>
-</section>
-
+        <div id="game-board">
+            <img class="hole" src="src/media/mole-down.png" alt="hole">
+            <img class="hole" src="src/media/mole-down.png" alt="hole">
+            <img class="hole" src="src/media/mole-down.png" alt="hole">
+            <img class="hole" src="src/media/mole-down.png" alt="hole">
+            <img class="hole" src="src/media/mole-down.png" alt="hole">
+            <img class="hole" src="src/media/mole-down.png" alt="hole">
+        </div>
     </section>
 
     <section id="high-score">
-     
-
+        <h2>High Scores</h2>
+        <ol id="high-score-list">
+            
+        </ol>
     </section>
     
     <script type="module" src="./src/main.js"></script>
-
-    "Added basic game board structure"
 </body>
 </html>
