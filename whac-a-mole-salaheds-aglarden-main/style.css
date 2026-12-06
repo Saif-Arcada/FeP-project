@@ -6,12 +6,12 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     width: 100%;
-    max-width: 350px; /* Makes the whole board smaller */
+    max-width: 350px; 
     margin: 20px auto;
 }
 
 .hole {
-    /* Force a specific maximum size on the image itself */
+    
     max-width: 100px; 
     max-height: 100px;
     width: 100%;
