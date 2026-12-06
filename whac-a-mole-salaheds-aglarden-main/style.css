@@ -1,0 +1,21 @@
+.hidden {
+    display: none;
+}
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 350px; /* Makes the whole board smaller */
+    margin: 20px auto;
+}
+
+.hole {
+    /* Force a specific maximum size on the image itself */
+    max-width: 100px; 
+    max-height: 100px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    cursor: pointer;
+}
