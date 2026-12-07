@@ -1,21 +1,70 @@
 .hidden {
     display: none;
 }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #7a4b05; 
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+nav {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+input[type="text"] {
+    padding: 10px;
+    margin-right: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
 #game-board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     width: 100%;
-    max-width: 350px; 
-    margin: 20px auto;
+    max-width: 350px; /* so it doesn't gettoo big */
+    margin: 20px auto; /* so it centers the game */
 }
 
 .hole {
-    
-    max-width: 100px; 
-    max-height: 100px;
     width: 100%;
-    height: 100%;
-    object-fit: contain; 
+    aspect-ratio: 1 / 1; 
+    object-fit: cover; 
     cursor: pointer;
+    border-radius: 10px; 
+}
+#high-score-list {
+    list-style-type: none; 
+    padding: 0;
+    max-width: 300px;
+    margin: 0 auto;
+    text-align: left; 
+}
+#high-score-list li {
+    background-color: white;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
 }
