@@ -148,28 +148,18 @@ startBtn.addEventListener('click', startGame);
 
 
 
-if (playerName) {
-    
-    savedNameDisplay.textContent = `Welcome back, ${playerName}!`;
-    showSection('game'); 
-} else {
-    
-    showSection('profile');
-}
 
 profileForm.addEventListener('submit', (event) => {
-    event.preventDefault(); 
-    
-    playerName = playerNameInput.value; 
+    event.preventDefault();
 
-    localStorage.setItem('molePlayerName', playerName); 
-    
+    playerName = playerNameInput.value.trim();
+    if (!playerName) return;
+
+    localStorage.setItem('molePlayerName', playerName);
     savedNameDisplay.textContent = `Name saved: ${playerName}`;
-    
-   
-    showSection('game');
-});
 
+    goTo('game');
+});
 
 
 function saveHighScore(finalScore) {
@@ -201,4 +191,13 @@ function listHighScores() {
         li.textContent = `${entry.name} - ${entry.score} pts (${entry.date})`;
         highScoreList.appendChild(li);
     });
+}
+
+buildMenu();
+
+if (playerName) {
+    savedNameDisplay.textContent = `Welcome back, ${playerName}!`;
+    goTo('game');
+} else {
+    goTo('profile');
 }
