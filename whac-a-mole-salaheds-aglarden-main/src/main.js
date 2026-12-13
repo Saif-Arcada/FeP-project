@@ -1,14 +1,42 @@
-console.log('init main');
-
 const sections = document.querySelectorAll('section');
 const nav = document.getElementById('nav');
+const holes = document.querySelectorAll('.hole');
+const startBtn = document.getElementById('start-btn');
+const scoreDisplay = document.getElementById('score');
+const missDisplay = document.getElementById('misses');
+const timeDisplay = document.getElementById('time');
+const profileForm = document.getElementById('profile-form');
+const playerNameInput = document.getElementById('player-name-input');
+const savedNameDisplay = document.getElementById('saved-name-display');
+const highScoreList = document.getElementById('high-score-list');
+
+const IMG_MOLE_UP = "src/media/mole-up.png";
+const IMG_MOLE_DOWN = "src/media/mole-down.png";
+const GAME_DURATION = 15;
+
+const MENU_ITEMS = [
+    { label: 'Profile', section: 'profile' },
+    { label: 'Play Game', section: 'game' },
+    { label: 'High Scores', section: 'high-score' }
+];
+
+
+
 
 function showSection(sectionId) {
-    sections.forEach(section => {
-        section.classList.add('hidden');
-    });
-    const activeSection = document.getElementById(sectionId);
-    activeSection.classList.remove('hidden');
+    sections.forEach(section => section.classList.add('hidden'));
+    document.getElementById(sectionId).classList.remove('hidden');
+}
+
+function goTo(sectionId) {
+    
+    if (sectionId === 'game' && !playerName) {
+        sectionId = 'profile';
+    }
+    if (sectionId === 'high-score') {
+        listHighScores();
+    }
+    showSection(sectionId);
 }
 
 function buildMenu() {
@@ -31,16 +59,11 @@ function buildMenu() {
 buildMenu();
 showSection('profile');
 
-const missDisplay = document.getElementById('misses');
-const holes = document.querySelectorAll('.hole');
-const startBtn = document.getElementById('start-btn');
-const scoreDisplay = document.getElementById('score');
-const timeDisplay = document.getElementById('time');
 
 let lastHole;
 let timeUp = false;
 let score = 0;
-let timeLeft = 15;
+let timeLeft = GAME_DURATION;
 let countdownTimer; 
 let playerName = localStorage.getItem('molePlayerName'); 
 let misses = 0;
@@ -131,9 +154,7 @@ holes.forEach(hole => {
 
 startBtn.addEventListener('click', startGame);
 
-const profileForm = document.getElementById('profile-form');
-const playerNameInput = document.getElementById('player-name-input');
-const savedNameDisplay = document.getElementById('saved-name-display');
+
 
 
 if (playerName) {
@@ -154,11 +175,10 @@ profileForm.addEventListener('submit', (event) => {
     
     savedNameDisplay.textContent = `Name saved: ${playerName}`;
     
-    // Redirect to the game
+   
     showSection('game');
 });
 
-const highScoreList = document.getElementById('high-score-list');
 
 
 function saveHighScore(finalScore) {
