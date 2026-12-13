@@ -40,24 +40,15 @@ function goTo(sectionId) {
 }
 
 function buildMenu() {
-    nav.innerHTML = `
-        <button id="btn-profile">Profile</button>
-        <button id="btn-game">Play Game</button>
-        <button id="btn-highscore">High Scores</button>
-    `;
-
-    document.getElementById('btn-profile').addEventListener('click', () => showSection('profile'));
-    document.getElementById('btn-game').addEventListener('click', () => showSection('game'));
-    
-    document.getElementById('btn-highscore').addEventListener('click', () => {
-        listHighScores(); 
-        showSection('high-score');
+    MENU_ITEMS.forEach(item => {
+        const button = document.createElement('button');
+        button.textContent = item.label;
+        button.addEventListener('click', () => goTo(item.section));
+        nav.appendChild(button);
     });
 }
 
-// Start the app
-buildMenu();
-showSection('profile');
+
 
 
 let lastHole;
@@ -84,7 +75,7 @@ function peep() {
     const hole = randomHole(holes);
     
 
-    hole.src = "src/media/mole-up.png";
+    hole.src = IMG_MOLE_UP;
 
         setTimeout(() => {
         
@@ -93,7 +84,7 @@ function peep() {
             missDisplay.textContent = misses;
         }
 
-        hole.src = "src/media/mole-down.png";
+    hole.src = IMG_MOLE_DOWN;
         
         if (!timeUp) {
             peep();
@@ -104,7 +95,7 @@ function peep() {
 function startGame() {
     score = 0;
     misses = 0; 
-    timeLeft = 15;
+    timeLeft = GAME_DURATION;
     timeUp = false;
     
     scoreDisplay.textContent = score;
@@ -131,13 +122,13 @@ function endGame() {
     startBtn.disabled = false;
     startBtn.textContent = "Play Again";
     
-    holes.forEach(hole => hole.src = "src/media/mole-down.png");
+     holes.forEach(hole => hole.src = IMG_MOLE_DOWN);
     
     saveHighScore(score); 
     listHighScores();
    
-    let totalMoles = score + misses;
-    let percentage = totalMoles === 0 ? 0 : Math.round((score / totalMoles) * 100);
+    const totalMoles = score + misses;
+    const percentage = totalMoles === 0 ? 0 : Math.round((score / totalMoles) * 100);
     
     alert(`Game Over, ${playerName}!\nHits: ${score}\nMisses: ${misses}\nAccuracy: ${percentage}%`);
 }
@@ -147,7 +138,7 @@ holes.forEach(hole => {
         if (hole.src.includes("mole-up.png")) {
             score++;
             scoreDisplay.textContent = score;
-            hole.src = "src/media/mole-down.png"; 
+            hole.src = IMG_MOLE_DOWN;
         }
     });
 });
