@@ -19,22 +19,20 @@ const MENU_ITEMS = [
     { label: 'Play Game', section: 'game' },
     { label: 'High Scores', section: 'high-score' }
 ];
-
-
-
-
 function showSection(sectionId) {
     sections.forEach(section => section.classList.add('hidden'));
     document.getElementById(sectionId).classList.remove('hidden');
 }
 
 function goTo(sectionId) {
-    
     if (sectionId === 'game' && !playerName) {
         sectionId = 'profile';
     }
     if (sectionId === 'high-score') {
         listHighScores();
+    }
+    if (sectionId === 'game') {
+        document.getElementById('game-player-name').textContent = playerName || '';
     }
     showSection(sectionId);
 }
@@ -47,10 +45,6 @@ function buildMenu() {
         nav.appendChild(button);
     });
 }
-
-
-
-
 let lastHole;
 let timeUp = false;
 let score = 0;
@@ -101,6 +95,7 @@ function startGame() {
     scoreDisplay.textContent = score;
     missDisplay.textContent = misses; 
     timeDisplay.textContent = timeLeft;
+    document.getElementById('feedback').textContent = "";
     
     startBtn.disabled = true; 
 
@@ -139,15 +134,12 @@ holes.forEach(hole => {
             score++;
             scoreDisplay.textContent = score;
             hole.src = IMG_MOLE_DOWN;
+            document.getElementById('feedback').textContent = "Hit!";
         }
     });
 });
 
 startBtn.addEventListener('click', startGame);
-
-
-
-
 
 profileForm.addEventListener('submit', (event) => {
     event.preventDefault();
